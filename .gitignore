@@ -1,0 +1,8 @@
+# Signing key (local, never commit)
+*.keystore
+*.jks
+
+# Build output
+build/
+*.apk
+*.idsig

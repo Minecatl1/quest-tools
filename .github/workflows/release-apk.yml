@@ -26,6 +26,17 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager --install 'build-tools;35.0.0' 'platforms;android-34'
 
+      - name: Restore signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::Repository secret SIGNING_KEY is not set"
+            exit 1
+          fi
+          printf '%s' "$SIGNING_KEY" | base64 --decode > debug.keystore
+          test -s debug.keystore
+
       - name: Build APK
         run: ./build.sh
 

@@ -59,6 +59,8 @@ Set `ANDROID_HOME` if your SDK is somewhere else. Output is `quest-tools.apk`.
 
 The first build creates `debug.keystore`, a local signing key with the Android debug-key password `android`. It's git-ignored. Keep the same file to install updates over an existing copy, because Android rejects updates signed with a different key.
 
+Publishing a GitHub Release automatically builds `quest-tools.apk` and attaches it to that release.
+
 ## Install
 
 ```bash
